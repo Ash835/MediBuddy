@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediBuddy — AI Healthcare Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Analyzing your report...</div>
+  <div class="loading-sub" id="loadingSubText">Extracting laboratory values</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🩺</div>
+    Medi<span>Buddy</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('analyze')">Analyze Report</button>
+    <button class="nav-tab" onclick="showPage('medicines')">Medicines</button>
+    <button class="nav-tab" onclick="showPage('reminders')">Reminders</button>
+  </div>
+</nav>
+
+<!-- APP SHELL -->
+<div class="app-shell">
+  <main class="main-content">
+
+    <!-- ═══ ANALYZE PAGE (default) ═══ -->
+    <div class="page active" id="page-analyze">
+      <div class="page-header">
+        <div class="page-title">Analyze Medical Report</div>
+        <div class="page-subtitle"></div>
+      </div>
+
+      <!-- UPLOAD ZONE -->
+      <div class="upload-zone" id="uploadZone"
+           onclick="document.getElementById('fileInput').click()"
+           ondragover="handleDragOver(event)"
+           ondragleave="handleDragLeave(event)"
+           ondrop="handleDrop(event)">
+        <div class="upload-title">Drop your medical report here</div>
+        <div class="upload-subtitle">Supports PDF, JPG, PNG, TXT </div>
+        <div class="upload-actions">
+          <button class="btn btn-primary" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">
+            📂 Choose File
+          </button>
+          <button class="btn btn-ghost" onclick="event.stopPropagation(); loadSample()">
+            📋 Try Sample Report
+          </button>
+        </div>
+        <input type="file" id="fileInput" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="handleFileSelect(this)">
+      </div>
+
+      <!-- HIDDEN FIELDS (populated by sample / file parse — not shown to user) -->
+      <input type="hidden" id="patientName">
+      <input type="hidden" id="patientAge">
+      <input type="hidden" id="patientGender">
+      <input type="hidden" id="reportType">
+      <input type="hidden" id="val-hgb">
+      <input type="hidden" id="val-wbc">
+      <input type="hidden" id="val-plt">
+      <input type="hidden" id="val-glucose">
+      <input type="hidden" id="val-cholesterol">
+      <input type="hidden" id="val-creatinine">
+      <input type="hidden" id="val-tsh">
+      <input type="hidden" id="val-hba1c">
+      <input type="hidden" id="doctorNotes">
+
+      <!-- RESULTS -->
+      <div id="reportResults"></div>
+    </div>
+
+    <!-- ═══ MEDICINES PAGE ═══ -->
+    <div class="page" id="page-medicines">
+      <div class="page-header">
+        <div class="page-title">Medicine Explainer</div>
+        <div class="page-subtitle">Understand your prescriptions, dosages, and side effects</div>
+      </div>
+
+      <div class="search-row">
+        <input class="form-input" id="medSearchInput" type="text"
+               placeholder="🔍 Search or enter medicine name..."
+               onkeydown="if(event.key==='Enter') searchMedicine()">
+        <button class="btn btn-primary" onclick="searchMedicine()">Explain Medicine</button>
+      </div>
+
+      <div id="medicineResults">
+        <div class="section-title">Common Prescriptions</div>
+        <div class="med-grid" id="commonMeds"></div>
+      </div>
+    </div>
+
+    <!-- ═══ REMINDERS PAGE ═══ -->
+    <div class="page" id="page-reminders">
+      <div class="page-header">
+        <div class="page-title">Medication Reminders</div>
+        <div class="page-subtitle">Never miss a dose</div>
+      </div>
+
+      <div class="card" style="margin-bottom:28px;">
+        <div class="section-title" style="font-size:16px;">Add New Reminder</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Medicine Name</label>
+            <input class="form-input" id="rem-name" type="text" placeholder="e.g. Metformin">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Dosage</label>
+            <input class="form-input" id="rem-dose" type="text" placeholder="e.g. 500mg">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Time</label>
+            <input class="form-input" id="rem-time" type="time" value="08:00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Frequency</label>
+            <select class="form-select" id="rem-freq">
+              <option>Daily</option>
+              <option>Twice daily</option>
+              <option>Three times daily</option>
+              <option>Weekly</option>
+              <option>As needed</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addReminder()">⏰ Add Reminder</button>
+      </div>
+
+      <div class="section-title">Active Reminders</div>
+      <div id="remindersList"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
