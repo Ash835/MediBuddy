@@ -5,7 +5,7 @@
 
 const SHORTS_CONFIG = {
   // 🔑 Paste your YouTube Data API v3 key here
-  API_KEY: 'AIzaSyCe8ICiUrbpne5LkhKuYIMTUqfRWHrYaI0',
+  API_KEY: 'YOUTUBE KEY',
 
   // Strict medical search terms — rotated randomly each session
   QUERIES: [

@@ -2,7 +2,7 @@
 //  BODY MAP SYMPTOM CHECKER  —  Gemini 1.5 Flash
 // ══════════════════════════════════════════════════
 
-const GROQ_KEY_BM = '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';
+const GROQ_KEY_BM = 'GROQ_TOKEN';
 
 const bodyParts = {
   head:     { label: 'Head & Face',        cx:100, cy:36,  symptoms: ['Headache','Dizziness','Blurred vision','Memory issues','Ringing in ears','Facial pain'] },

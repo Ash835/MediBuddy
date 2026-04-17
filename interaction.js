@@ -2,7 +2,7 @@
 //  MEDICINE INTERACTION CHECKER  —  Gemini 1.5 Flash
 // ══════════════════════════════════════════════════
 
-const GROQ_KEY_IX = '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';
+const GROQ_KEY_IX = 'GROQ_TOKEN';
 
 const ixState = { medicines: [] };
 

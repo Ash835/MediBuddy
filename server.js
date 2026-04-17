@@ -7,8 +7,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const BOT_TOKEN = '8246652900:AAHH5W_-6t1x6jL5ds9drydZ8enOEPwqltY';
-const CHAT_ID   = '8188683889';
+const BOT_TOKEN = 'TELEGRAM_TOKEN';
+const CHAT_ID   = 'TELEGRAM_ID';
 
 
 // POST /add-reminder — called by the frontend when user saves a reminder
